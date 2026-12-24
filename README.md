@@ -21,6 +21,21 @@ An original 3D open-world superhero flying game for desktop and mobile browsers.
 
 In a normal browser tab, Ctrl+W can close the page, so use C to descend while moving forward.
 
+## Wrack mode
+
+Choose **Wrack** on the main menu to play a faceless giant in an empty copy of the city, where the only goal is to break things. Pick free play, a 90-second score run, a glass wall, or type a word and smash it. What you type is never saved or sent.
+
+| Action | Keyboard and mouse | Touch |
+| --- | --- | --- |
+| Smash, hurl rubble | Left click, hold right click | SMASH, HURL |
+| Rip up a building, then throw it | F | UPROOT |
+| Gravity well, roar | Q, E | WELL, ROAR |
+| Meteors, twister | R, T | METEOR, TWISTER |
+| Become a giant, or shrink back | V | GROW |
+| Rebuild the city | X | REBUILD |
+
+Movement is the same as in the story. The mode lives in `src/13b-wrack.js`.
+
 ## Working on it
 
 The source is in `src/`. After a change, rebuild `index.html`:

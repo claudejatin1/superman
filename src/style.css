@@ -45,3 +45,5 @@ body.cine #toasts{display:none}
 #hud:has(~#say:not([hidden])) #hint{margin-bottom:58px}
 #touch .st{font-size:calc(var(--s)*.155)}
 @media (max-height:430px) and (orientation:landscape){#brand h1{font-size:min(11vw,17vh)}#brand p{margin-top:2px}#nav{grid-template-columns:auto auto;column-gap:28px;width:max-content;max-width:62vw}#nav button{min-height:40px;font-size:18px}#foot{font-size:12px}}
+body.wrack #vitals{display:none}body.wrack #obj{top:calc(20px + var(--st));border-color:#7d93ff}body.wrack #obj small{color:#a9b7ff}body.wrack #obj b{font-size:24px}body.wrack #touch button{border-color:#aab8ff99}body.wrack #touch .ro,body.wrack #touch .lo,body.wrack #touch .sp{font-size:calc(var(--s)*.15)}
+.nm input{display:block;width:100%;margin-top:8px;font:inherit;font-size:18px;color:var(--ink);background:#22353a;border:1px solid #fff4;border-radius:4px;padding:9px 11px;min-height:44px;user-select:text;-webkit-user-select:text;touch-action:auto}.nm>div{flex:1}.nm .btn{align-self:flex-end;white-space:nowrap}

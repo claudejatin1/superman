@@ -159,7 +159,7 @@ function newCiv(pos, o = {}) { const c = Object.assign({ pos: pos.clone(), yaw: 
 function removeCiv(c) { const i = PEOPLE.extra.indexOf(c); if (i >= 0) PEOPLE.extra.splice(i, 1); }
 function scare(p, r) { for (const c of PEOPLE.list) if (c.pos.distanceTo(p) < r) { c.fear = 6; c.from = p.clone(); } for (const c of CARS.list) if (c.mode === 'road' && c.pos.distanceTo(p) < r) c.panic = 5; }
 function updatePeople(dt) {
-  const f = hero.pos, near = f.y < 150; let n = 0; const A = PEOPLE.aA.array;
+  const f = hero.pos, near = f.y < 150 && !G.wrack; let n = 0; const A = PEOPLE.aA.array;
   const put = c => { if (n >= PEOPLE.max) return; _q.setFromAxisAngle(UP, c.yaw); if (c.lie) _q.multiply(_q2.setFromAxisAngle(AX, c.lie)); _m.compose(c.pos, _q, _s.set(1, 1, 1)); PEOPLE.m.setMatrixAt(n, _m); A[n * 4] = c.ph; A[n * 4 + 1] = c.sw; A[n * 4 + 2] = c.up; A[n * 4 + 3] = c.seed; n++; };
   if (near) for (const c of PEOPLE.list) {
     const far = Math.max(Math.abs(c.pos.x - f.x), Math.abs(c.pos.z - f.z)) > 150;

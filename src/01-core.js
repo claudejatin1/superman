@@ -44,7 +44,7 @@ const QUALITY = {
 const SAVE_KEY = 'aerolith-save-v1';
 const DEFAULT_SAVE = {
   missions: {}, xp: 0, points: 0, up: { strength: 0, flare: 0, frost: 0, gale: 0, flight: 0, armor: 0, sense: 0 },
-  suit: 'stormline', cape: null, glow: null, capeOn: true, shards: [], stats: { rescued: 0, defeated: 0, booms: 0, top: 0, events: 0, trials: 0 },
+  suit: 'stormline', cape: null, glow: null, capeOn: true, shards: [], stats: { rescued: 0, defeated: 0, booms: 0, top: 0, events: 0, trials: 0 }, wrack: { best: 0, total: 0 },
   set: { quality: 'auto', diff: 'normal', music: .6, sfx: .8, sens: 1, invert: false, shake: 1, fov: 68, btn: 1, haptic: true, dayCycle: true, weather: 'auto', dynRes: true },
 };
 let save = JSON.parse(JSON.stringify(DEFAULT_SAVE));

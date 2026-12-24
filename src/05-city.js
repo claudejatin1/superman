@@ -222,7 +222,7 @@ function hurtBuilding(b, amt, p, r = 5) {
   if (b.hp <= 0) collapse(b);
 }
 function collapse(b) {
-  if (!b.alive) return; b.alive = false; b.fall = 0; b.cols.forEach(c => c.on = false); b.tx = rnd(-.12, .12); b.tz = rnd(-.12, .12); falling.push(b); ruined.push({ b, t: 170 }); if (G.mission) G.mission.collateral += 25;
+  if (!b.alive) return; b.alive = false; b.fall = 0; b.cols.forEach(c => c.on = false); b.tx = rnd(-.12, .12); b.tz = rnd(-.12, .12); falling.push(b); ruined.push({ b, t: 170 }); if (G.mission) G.mission.collateral += 25; if (G.wrack) Wrack.onCollapse(b);
   const v = clamp(b.h / 60, .3, 3); SFX.collapse(V(b.x, b.h * .3, b.z), v); addShake(v * .5, V(b.x, 5, b.z), 250);
   for (let i = 0; i < 14 * v + 6; i++) FX.debris(V(b.x + rnd(-.5, .5) * b.w, rnd(.1, 1) * b.h, b.z + rnd(-.5, .5) * b.d), V(rnd(-12, 12), rnd(2, 16), rnd(-12, 12)), rnd(.8, 3.4));
 }
@@ -233,7 +233,7 @@ function updateBuildings(dt) {
     if (rnd() < .7) { const a = rnd(TAU); FX.dust(V(b.x + Math.cos(a) * b.w * .6, rnd(1, 6), b.z + Math.sin(a) * b.d * .6), V(Math.cos(a) * rnd(8, 20), rnd(2, 7), Math.sin(a) * rnd(8, 20)), rnd(8, 18), rnd(2, 4.5)); }
     if (k >= 1) { falling.splice(i, 1); b.rubble = FX.rubble(b); }
   }
-  for (let i = ruined.length - 1; i >= 0; i--) { const r = ruined[i]; r.t -= dt; if (r.t < 0 && !G.mission && Math.hypot(hero.pos.x - r.b.x, hero.pos.z - r.b.z) > 700) { ruined.splice(i, 1); if (!falling.includes(r.b)) repair(r.b); } }
+  for (let i = ruined.length - 1; i >= 0; i--) { const r = ruined[i]; r.t -= dt; if (r.t < 0 && !G.mission && !G.wrack && Math.hypot(hero.pos.x - r.b.x, hero.pos.z - r.b.z) > 700) { ruined.splice(i, 1); if (!falling.includes(r.b)) repair(r.b); } }
 }
 function repair(b) { b.alive = true; b.hp = b.max; b.dmg = 0; b.cols.forEach(c => c.on = true); b.parts.forEach(p => { const m = p.c.mesh[p.type]; if (!m) return; setPart(m, p, 1, 0); m.geometry.attributes.iData.setZ(p.i, 0); m.geometry.attributes.iData.needsUpdate = true; }); if (b.rubble) { b.rubble(); b.rubble = null; } }
 function repairAll() { falling.length = 0; ruined.forEach(r => repair(r.b)); ruined.length = 0; U.uDmg.value.forEach(d => d.set(0, -999, 0, 0)); }
