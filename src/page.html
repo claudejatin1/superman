@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aerolith: Stormfall</title>
+<meta name="claude:search" content="Aerolith: Stormfall, an original 3D open-world superhero flying game in the browser. The player flies a storm-powered hero over the harbor city of Port Caldera, breaks the sound barrier, uses beam, frost and wind powers, rescues civilians, and fights five bosses across eleven story missions. Works with keyboard and mouse or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1214">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="load"><b>AEROLITH</b><i><u id="loadbar"></u></i><span id="loadtxt">Raising the city</span></div>
+<div id="hud" hidden>
+  <div id="marks"></div><div id="dmg"></div><div id="hurt"></div>
+  <div id="cross"><i></i></div><div id="lock" hidden><i></i><i></i><i></i><i></i><span></span></div>
+  <div id="vitals"><div class="bar hp"><u></u></div><div class="bar en"><u></u></div><div class="bar su"><u></u></div><span id="lvl"></span></div>
+  <div id="obj" hidden><small></small><b></b><span></span><div class="bar"><u></u></div></div>
+  <canvas id="map" width="320" height="320"></canvas>
+  <div id="flight"><div><b id="spd">0</b><small>km/h</small></div><div id="mach"><u></u><i></i></div><div><b id="alt">0</b><small>m up</small></div><em id="machtx"></em></div>
+  <div id="boss" hidden><b></b><small></small><div class="bar"><s></s><u></u></div></div>
+  <div id="threat" hidden></div><div id="combo"></div><div id="hint"></div><div id="keys"></div>
+</div>
+<div id="toasts"></div><div id="title"><small></small><b></b></div><div id="say" hidden><b></b><span></span></div><div id="fin" hidden><b>FINISH IT</b><div></div><span></span></div>
+<div class="lb t"></div><div class="lb b"></div><button id="skip" hidden>Skip</button>
+<div id="touch" hidden>
+  <div id="lookzone"></div><div id="joyzone"><div id="joybase"><div id="joyknob"></div></div></div>
+  <button data-a="punch" class="p">PUNCH</button><button data-a="boost" class="bo">BOOST<small>speed</small></button><button data-a="flare" class="f">FLARE</button><button data-a="frost" class="fr">FROST</button><button data-a="gale" class="g">GALE</button><button data-a="strong" class="st">STRENGTH</button><button data-a="jump" class="up">FLY<small>up</small></button><button data-a="descend" class="dn">DOWN</button><button data-a="land" class="ld">LAND</button><button data-a="special" class="sp">STORM</button><button data-a="roll" class="ro">ROLL</button><button data-a="sense" class="se">SENSE</button><button data-a="lock" class="lo">LOCK</button><button data-a="pause" class="pa" aria-label="Pause">II</button>
+</div>
+<div id="menu" hidden><div id="brand"><h1>AEROLITH</h1><p>Stormfall</p></div><nav id="nav"></nav><p id="foot"></p></div>
+<div id="panel" hidden><header><h2></h2><button id="back">Back</button></header><section></section></div>
+<div id="modal" hidden><div></div></div>
+<div id="bigmap" hidden><canvas width="900" height="900"></canvas><button id="mapx">Close map</button></div>
+<div id="turn">Turn your phone sideways for the best view</div>
+<script>/*THREE*/</script>
+<script>/*GAME*/</script>
+</body>
+</html>
